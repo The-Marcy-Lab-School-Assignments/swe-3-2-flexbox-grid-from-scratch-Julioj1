@@ -16,11 +16,26 @@ img {
   width: 100%;
 }
 
-/* Add your styles below */
+/* -------------------------------- */
+/* --------- CSS Variables -------- */
+/* -------------------------------- */
+
+:root {
+  --color-bg: #1e1e1e;
+  --color-black: #000;
+  --color-text: #fff;
+  --color-accent: #1db954;
+  --color-muted: #b3b3b3;
+}
+
+/* -------------------------------- */
+/* ------------ Styles ------------ */
+/* -------------------------------- */
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #1e1e1e;
-  color: #fff;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 header {
@@ -28,7 +43,7 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 30px;
-  background-color: #000;
+  background-color: var(--color-black);
 }
 
 .logo img {
@@ -36,23 +51,24 @@ header {
 }
 
 header h1 {
-  color: #1db954;
+  color: var(--color-accent);
   font-size: 1.8rem;
 }
 
-.nav-links {
+/* Flex container #2: nav links */
+.nav-links ul {
   display: flex;
   gap: 30px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #fff;
+  color: var(--color-text);
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
-  color: #1db954;
+  color: var(--color-accent);
 }
 
 .container {
@@ -63,24 +79,42 @@ header h1 {
 
 .section-title {
   font-size: 1.5rem;
-  color: #1db954;
+  color: var(--color-accent);
   margin-bottom: 20px;
 }
 
+/* Playlist grid — single definition, no duplicate */
 .playlist-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 15px;
   margin-bottom: 40px;
 }
 
+@media (min-width: 600px) {
+  .playlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .playlist-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Flex container #3: playlist card */
 .playlist-card {
   display: flex;
   align-items: center;
   gap: 15px;
   padding: 8px;
-  background-color: #000;
+  background-color: var(--color-black);
   border-radius: 4px;
+}
+
+.playlist-card figure {
+  display: contents; /* lets flex apply directly to img and figcaption */
 }
 
 .playlist-card img {
@@ -88,26 +122,41 @@ header h1 {
   height: 100px;
   object-fit: cover;
   border-radius: 4px;
+  flex-shrink: 0;
 }
 
-.playlist-card span {
+.playlist-card figcaption {
   font-size: 1rem;
 }
 
-.playlist-card .bold {
+.playlist-card figcaption.bold {
   font-weight: bold;
 }
 
+/* Album grid */
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(4, 180px);
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
 }
 
+@media (min-width: 900px) {
+  .album-grid {
+    grid-template-columns: repeat(4, 180px);
+  }
+}
+
+/* Flex container #4: album card */
 .album-card {
-  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-black);
   padding: 15px;
   border-radius: 8px;
+}
+
+.album-card figure {
+  display: contents;
 }
 
 .album-card img {
@@ -126,7 +175,7 @@ header h1 {
 
 .artist {
   font-size: 0.85rem;
-  color: #b3b3b3;
+  color: var(--color-muted);
 }
 
 .artist.small {
@@ -137,39 +186,9 @@ footer {
   text-align: center;
   padding: 20px;
   font-size: 0.85rem;
-  color: #b3b3b3;
+  color: var(--color-muted);
 }
 
 footer span {
-  color: #1db954;
-}
-
-.playlist-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-@media (min-width: 600px) {
-  .playlist-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .playlist-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.album-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-@media (min-width: 900px) {
-  .album-grid {
-    grid-template-columns: repeat(4, 180px);
-  }
+  color: var(--color-accent);
 }
