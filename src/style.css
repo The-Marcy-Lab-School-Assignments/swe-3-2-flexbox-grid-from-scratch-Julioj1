@@ -16,4 +16,179 @@ img {
   width: 100%;
 }
 
-/* Add your styles below */
+/* -------------------------------- */
+/* --------- CSS Variables -------- */
+/* -------------------------------- */
+
+:root {
+  --color-bg: #1e1e1e;
+  --color-black: #000;
+  --color-text: #fff;
+  --color-accent: #1db954;
+  --color-muted: #b3b3b3;
+}
+
+/* -------------------------------- */
+/* ------------ Styles ------------ */
+/* -------------------------------- */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+  background-color: var(--color-black);
+}
+
+.logo img {
+  width: 120px;
+}
+
+header h1 {
+  color: var(--color-accent);
+  font-size: 1.8rem;
+}
+
+/* Flex container #2: nav links */
+.nav-links ul {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+}
+
+/* Playlist grid — single definition, no duplicate */
+.playlist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 600px) {
+  .playlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .playlist-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Flex container #3: playlist card */
+.playlist-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px;
+  background-color: var(--color-black);
+  border-radius: 4px;
+}
+
+.playlist-card figure {
+  display: contents; /* lets flex apply directly to img and figcaption */
+}
+
+.playlist-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.playlist-card figcaption {
+  font-size: 1rem;
+}
+
+.playlist-card figcaption.bold {
+  font-weight: bold;
+}
+
+/* Album grid */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+@media (min-width: 900px) {
+  .album-grid {
+    grid-template-columns: repeat(4, 180px);
+  }
+}
+
+/* Flex container #4: album card */
+.album-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-black);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.album-card figure {
+  display: contents;
+}
+
+.album-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.album-title {
+  font-weight: 600;
+}
+
+.album-title.bold {
+  font-weight: bold;
+}
+
+.artist {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.artist.small {
+  font-size: 0.9rem;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+footer span {
+  color: var(--color-accent);
+}
